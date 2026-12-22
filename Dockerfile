@@ -17,5 +17,11 @@ WORKDIR /app
 RUN useradd --system --uid 1001 app
 USER app
 COPY --from=build /workspace/app.jar app.jar
+
+# Self-hosted PostgreSQL; override with -e DB_URL=... to use another database.
+# Secrets (DB_PASSWORD, JWT_SECRET, ADMIN_PASSWORD) are passed at run time, never stored in the image config.
+ENV DB_URL=jdbc:postgresql://192.168.56.2:54311/kajidb \
+	DB_USERNAME=kaji
+
 EXPOSE 8090
 ENTRYPOINT ["java", "-jar", "app.jar"]

@@ -4,7 +4,7 @@ spring:
   datasource:
     url: ${DB_URL:jdbc:postgresql://192.168.56.2:54311/kajidb}
     username: ${DB_USERNAME:kaji}
-    password: ${DB_PASSWORD:123s}
+    password: ${DB_PASSWORD:123}
   jpa:
     open-in-view: false
     hibernate:

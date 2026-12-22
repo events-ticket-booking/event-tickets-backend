@@ -51,13 +51,27 @@ docker run --rm --network dev_training_backend_default -v "$PWD":/workspace -v m
   -e TEST_DB_URL=jdbc:postgresql://postgres:5432/event_tickets_test eclipse-temurin:25-jdk sh ./mvnw -B verify
 ```
 
+## Deploying with the self-hosted database
+
+`docker-compose.deploy.yml` runs only the API, connected to PostgreSQL at `192.168.56.2:54311/kajidb`.
+The Docker host must be able to reach that address.
+
+```sh
+cp .env.example .env     # first time only: fill in the secrets (.env is git-ignored)
+docker compose -f docker-compose.deploy.yml up -d --build
+docker compose -f docker-compose.deploy.yml logs -f app
+```
+
+It uses port 8090 like the dev stack, so stop that first (`docker compose down`).
+
 ## Running locally
 
 1. Start PostgreSQL. Either:
    - `docker compose up -d` (also creates the `event_tickets_test` database), or
    - your own PostgreSQL: `CREATE DATABASE event_tickets;` and `CREATE DATABASE event_tickets_test;`
-2. Set the DB credentials if they aren't `postgres/postgres`:
+2. Point the app at it (the default is the self-hosted database):
    ```powershell
+   $env:DB_URL="jdbc:postgresql://localhost:5434/event_tickets"
    $env:DB_USERNAME="postgres"; $env:DB_PASSWORD="your-password"
    ```
 3. Run:
@@ -69,8 +83,8 @@ On startup, Flyway creates the tables and an admin account is created: `admin@ti
 
 | Env var | Default |
 |---|---|
-| `DB_URL` | `jdbc:postgresql://localhost:5434/event_tickets` |
-| `DB_USERNAME` / `DB_PASSWORD` | `postgres` / `postgres` |
+| `DB_URL` | `jdbc:postgresql://192.168.56.2:54311/kajidb` |
+| `DB_USERNAME` / `DB_PASSWORD` | `kaji` / see `application.yml` |
 | `JWT_SECRET` | dev-only value. **Set a random secret of 32+ characters in production** |
 | `JWT_EXPIRATION` | `1h` |
 | `PORT` | `8090` |
