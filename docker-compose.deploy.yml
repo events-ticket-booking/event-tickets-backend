@@ -1,5 +1,5 @@
 # Deploy: API only, using the self-hosted PostgreSQL.
-# Database settings and secrets come from .env (see .env.example).
+# Database settings and secrets come from /home/saonang/env/.env on the server (see .env.example).
 # docker compose -f docker-compose.deploy.yml up -d --build
 name: event-tickets-deploy
 
@@ -7,12 +7,8 @@ services:
   app:
     build: .
     image: event-tickets-api
-    environment:
-      DB_URL: ${DB_URL:?set DB_URL in .env}
-      DB_USERNAME: ${DB_USERNAME:?set DB_USERNAME in .env}
-      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
-      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+    env_file:
+      - /home/saonang/env/.env
     ports:
       - "8090:8090"
     restart: unless-stopped

@@ -57,7 +57,8 @@ docker run --rm --network dev_training_backend_default -v "$PWD":/workspace -v m
 The Docker host must be able to reach that address.
 
 ```sh
-cp .env.example .env     # first time only: fill in the secrets (.env is git-ignored)
+# first time only: create the env file on the server, then fill in the values
+mkdir -p /home/saonang/env && cp -n .env.example /home/saonang/env/.env && chmod 600 /home/saonang/env/.env
 docker compose -f docker-compose.deploy.yml up -d --build
 docker compose -f docker-compose.deploy.yml logs -f app
 ```
