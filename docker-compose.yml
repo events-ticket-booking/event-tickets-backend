@@ -2,8 +2,11 @@
 name: dev_training_backend
 
 services:
+  # Local PostgreSQL for the integration tests only. Not started by default:
+  # docker compose up -d postgres
   postgres:
     image: postgres:18
+    profiles: ["test"]
     container_name: event-tickets-db
     environment:
       POSTGRES_USER: postgres
@@ -21,18 +24,15 @@ services:
       retries: 15
 
   # Builds and runs the API in Docker (no local JDK needed): docker compose up -d --build
+  # Database settings and secrets come from the env file on the server (see .env.example).
   app:
     build: .
     container_name: event-tickets-app
-    environment:
-      DB_URL: jdbc:postgresql://postgres:5432/event_tickets
-      DB_USERNAME: postgres
-      DB_PASSWORD: postgres
+    env_file:
+      - /home/saonang/env/.env
     ports:
       - "8090:8090"
-    depends_on:
-      postgres:
-        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   pgdata:

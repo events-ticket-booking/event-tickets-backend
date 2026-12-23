@@ -39,36 +39,28 @@ Each feature package follows **Controller → Service → Repository → Entity*
 
 ## Running with Docker only (no JDK needed)
 
+The API uses the self-hosted PostgreSQL (`192.168.56.2:54311/kajidb`). Its settings and secrets are read from
+`/home/saonang/env/.env` on the server, so that file must exist and contain every variable in `.env.example`.
+
 ```sh
-docker compose up -d --build     # builds the jar with JDK 25 in Docker, starts PostgreSQL + API on :8090
+# first time only: create the env file, then fill in the values
+mkdir -p /home/saonang/env && cp -n .env.example /home/saonang/env/.env && chmod 600 /home/saonang/env/.env
+
+docker compose up -d --build     # builds the jar with JDK 25 in Docker, starts the API on :8090
 docker compose logs -f app       # follow API logs
 ```
 
-Run the tests in a JDK 25 container (PostgreSQL must be up):
+Run the tests in a JDK 25 container (start the test database first: `docker compose up -d postgres`):
 
 ```sh
 docker run --rm --network dev_training_backend_default -v "$PWD":/workspace -v m2:/root/.m2 -w /workspace \
   -e TEST_DB_URL=jdbc:postgresql://postgres:5432/event_tickets_test eclipse-temurin:25-jdk sh ./mvnw -B verify
 ```
 
-## Deploying with the self-hosted database
-
-`docker-compose.deploy.yml` runs only the API, connected to PostgreSQL at `192.168.56.2:54311/kajidb`.
-The Docker host must be able to reach that address.
-
-```sh
-# first time only: create the env file on the server, then fill in the values
-mkdir -p /home/saonang/env && cp -n .env.example /home/saonang/env/.env && chmod 600 /home/saonang/env/.env
-docker compose -f docker-compose.deploy.yml up -d --build
-docker compose -f docker-compose.deploy.yml logs -f app
-```
-
-It uses port 8090 like the dev stack, so stop that first (`docker compose down`).
-
 ## Running locally
 
 1. Start PostgreSQL. Either:
-   - `docker compose up -d` (also creates the `event_tickets_test` database), or
+   - `docker compose up -d postgres` (also creates the `event_tickets_test` database), or
    - your own PostgreSQL: `CREATE DATABASE event_tickets;` and `CREATE DATABASE event_tickets_test;`
 2. Point the app at it (the default is the self-hosted database):
    ```powershell
