@@ -50,21 +50,21 @@ docker compose up -d --build     # builds the jar with JDK 25 in Docker, starts 
 docker compose logs -f app       # follow API logs
 ```
 
-Run the tests in a JDK 25 container (start the test database first: `docker compose up -d postgres`):
+Run the tests in a JDK 25 container. They need a separate `event_tickets_test` database; never use `kajidb`, because the tests delete data:
 
 ```sh
-docker run --rm --network dev_training_backend_default -v "$PWD":/workspace -v m2:/root/.m2 -w /workspace \
-  -e TEST_DB_URL=jdbc:postgresql://postgres:5432/event_tickets_test eclipse-temurin:25-jdk sh ./mvnw -B verify
+docker run --rm -v "$PWD":/workspace -v m2:/root/.m2 -w /workspace \
+  -e TEST_DB_URL=jdbc:postgresql://<host>:<port>/event_tickets_test -e DB_USERNAME=<user> -e DB_PASSWORD=<password> \
+  eclipse-temurin:25-jdk sh ./mvnw -B verify
 ```
 
 ## Running locally
 
-1. Start PostgreSQL. Either:
-   - `docker compose up -d postgres` (also creates the `event_tickets_test` database), or
-   - your own PostgreSQL: `CREATE DATABASE event_tickets;` and `CREATE DATABASE event_tickets_test;`
-2. Point the app at it (the default is the self-hosted database):
+1. Use the self-hosted database (skip step 2), or your own PostgreSQL:
+   - `CREATE DATABASE event_tickets;` and `CREATE DATABASE event_tickets_test;`
+2. For your own PostgreSQL, point the app at it:
    ```powershell
-   $env:DB_URL="jdbc:postgresql://localhost:5434/event_tickets"
+   $env:DB_URL="jdbc:postgresql://localhost:5432/event_tickets"
    $env:DB_USERNAME="postgres"; $env:DB_PASSWORD="your-password"
    ```
 3. Run:

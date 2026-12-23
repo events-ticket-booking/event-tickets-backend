@@ -1,30 +1,8 @@
-# Fixed project name so the network and volume names stay the same after moving into backend/.
+# Builds and runs the API in Docker (no local JDK needed): docker compose up -d --build
+# PostgreSQL is self-hosted. Its settings and the app secrets come from the env file on the server (see .env.example).
 name: dev_training_backend
 
 services:
-  # Local PostgreSQL for the integration tests only. Not started by default:
-  # docker compose up -d postgres
-  postgres:
-    image: postgres:18
-    profiles: ["test"]
-    container_name: event-tickets-db
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: event_tickets
-    ports:
-      - "5434:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql
-      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 2s
-      timeout: 3s
-      retries: 15
-
-  # Builds and runs the API in Docker (no local JDK needed): docker compose up -d --build
-  # Database settings and secrets come from the env file on the server (see .env.example).
   app:
     build: .
     container_name: event-tickets-app
@@ -33,6 +11,3 @@ services:
     ports:
       - "8090:8090"
     restart: unless-stopped
-
-volumes:
-  pgdata:
