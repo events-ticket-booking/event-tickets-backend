@@ -2,6 +2,8 @@
 FROM eclipse-temurin:25-jdk AS build
 WORKDIR /workspace
 
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+
 # Download dependencies first so they are cached until pom.xml changes.
 COPY mvnw pom.xml ./
 COPY .mvn .mvn
