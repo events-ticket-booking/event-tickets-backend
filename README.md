@@ -39,7 +39,7 @@ Each feature package follows **Controller → Service → Repository → Entity*
 
 ## Running with Docker only (no JDK needed)
 
-The API uses the self-hosted PostgreSQL (`192.168.56.2:54311/kajidb`). Its settings and secrets are read from
+The API uses the self-hosted PostgreSQL (`192.168.56.2:54311/event_ticket_booking`). Its settings and secrets are read from
 `/home/saonang/env/.env` on the server, so that file must exist and contain every variable in `.env.example`.
 
 ```sh
@@ -50,7 +50,7 @@ docker compose up -d --build     # builds the jar with JDK 25 in Docker, starts 
 docker compose logs -f app       # follow API logs
 ```
 
-Run the tests in a JDK 25 container. They need a separate `event_tickets_test` database; never use `kajidb`, because the tests delete data:
+Run the tests in a JDK 25 container. They need a separate `event_tickets_test` database; never use `event_ticket_booking`, because the tests delete data:
 
 ```sh
 docker run --rm -v "$PWD":/workspace -v m2:/root/.m2 -w /workspace \
@@ -76,8 +76,8 @@ On startup, Flyway creates the tables and an admin account is created: `admin@ti
 
 | Env var | Default |
 |---|---|
-| `DB_URL` | `jdbc:postgresql://192.168.56.2:54311/kajidb` |
-| `DB_USERNAME` / `DB_PASSWORD` | `kaji` / see `application.yml` |
+| `DB_URL` | `jdbc:postgresql://192.168.56.2:54311/event_ticket_booking` |
+| `DB_USERNAME` / `DB_PASSWORD` | `events_ticket_user` / none, must be set |
 | `JWT_SECRET` | dev-only value. **Set a random secret of 32+ characters in production** |
 | `JWT_EXPIRATION` | `1h` |
 | `PORT` | `8090` |

@@ -2,9 +2,9 @@ spring:
   application:
     name: event-tickets
   datasource:
-    url: ${DB_URL:jdbc:postgresql://192.168.56.2:54311/kajidb}
-    username: ${DB_USERNAME:kaji}
-    password: ${DB_PASSWORD:123}
+    url: ${DB_URL:jdbc:postgresql://192.168.56.2:54311/event_ticket_booking}
+    username: ${DB_USERNAME:events_ticket_user}
+    password: ${DB_PASSWORD}
   jpa:
     open-in-view: false
     hibernate:
