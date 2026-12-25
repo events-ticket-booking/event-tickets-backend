@@ -2,9 +2,9 @@
 
 Spring Boot 4.1 · Java 25 · PostgreSQL · Flyway · Spring Security (JWT)
 
-> All commands below are run from this `backend/` folder.
+> All commands below are run from the root of this repo.
 
-📚 Full documentation is in [`docs/`](../docs/README.md): [requirements](../docs/requirements.md) · [architecture](../docs/architecture.md) · [business rules](../docs/business-rules.md) · [API](../docs/api.md) · [database](../docs/database.md) · [security](../docs/security.md) · [development](../docs/development.md) · [testing with PowerShell](../docs/testing-with-powershell.md) · [testing with curl](../docs/testing-with-curl.md) · [testing with Postman](../docs/testing-with-postman.md)
+📚 Full documentation is in [`event-tickets-docs`](https://github.com/events-ticket-booking/event-tickets-docs/blob/main/README.md): [requirements](https://github.com/events-ticket-booking/event-tickets-docs/blob/main/requirements.md) · [architecture](https://github.com/events-ticket-booking/event-tickets-docs/blob/main/architecture.md) · [business rules](https://github.com/events-ticket-booking/event-tickets-docs/blob/main/business-rules.md) · [API](https://github.com/events-ticket-booking/event-tickets-docs/blob/main/api.md) · [database](https://github.com/events-ticket-booking/event-tickets-docs/blob/main/database.md) · [security](https://github.com/events-ticket-booking/event-tickets-docs/blob/main/security.md) · [development](https://github.com/events-ticket-booking/event-tickets-docs/blob/main/development.md) · [testing with PowerShell](https://github.com/events-ticket-booking/event-tickets-docs/blob/main/testing-with-powershell.md) · [testing with curl](https://github.com/events-ticket-booking/event-tickets-docs/blob/main/testing-with-curl.md) · [testing with Postman](https://github.com/events-ticket-booking/event-tickets-docs/blob/main/testing-with-postman.md)
 
 ## Business rules
 
